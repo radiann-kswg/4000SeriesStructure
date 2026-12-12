@@ -29,3 +29,4 @@
 - 2026-12-12: 7400SeriesStructures から生成器（`gen_sch.py`・`gen_lib.py`・`export_svg.py`・`verify_logic.py`）と `lib/structures.kicad_sym` を写した。図の定義は空（`figures_cmos.py` は CMOS の補助関数だけ、`figures_gates.py` は `comb()` だけ）。`gen_lib.py` で再生成した記号は写し元と generator の名前以外一致。図 0 枚で `verify_logic.py` が 0 failure。試しの図（CMOS インバータ 1 段と NAND 1 個、コミットしない）でネットの照合・ERC・真理値表の模擬が通ることを確かめた。図と `docs/design/images/` はまだ無い。
 - 2026-12-12: `families/cmos_4000b/` に 2 入力 NAND（CD4011B）・2 入力 NOR（CD4001B）・入力保護の図と README、`parts/` に 40x01・40x11・40x69 を足した（Claude）。どれも TI の原図を目視して描き直し、ネットの照合と ERC が通る。トランジスタレベルの図の真理値表は手で求めたもので、模擬はしていない。
 - 2026-12-12: Codex 作成の CD4066B・CD4069UB の図、TG で組むセレクタと D ラッチ、`parts/` の分類 08〜99 を足した（`1e4aa93`、Claude がまとめてコミット）。全 7 図で `verify_logic.py` が 0 failure、相対リンクの切れ 0。
+- 2026-12-12: README を初見向けに組み直し、概要の図 3 枚（`docs/design/images/` の `repo_map.png`・`buffered_vs_unbuffered.png`・`reading_guide.png`、基板の見た目）を足した（Claude。キャンバス「リポジトリ README 図解」の頁「4000SeriesStructure」）。

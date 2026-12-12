@@ -1,31 +1,82 @@
 # 4000SeriesStructure — 4000 シリーズ IC の回路構造
 
-**CMOS 4000 シリーズ（4000B / 4000UB）汎用ロジック IC の中身の構造を、ゲートレベルとトランジスタレベルの 2 つの深さで読むための資料です。**
+**CMOS 4000 シリーズ（4000B / 4000UB）の汎用ロジック IC が、中でどう組まれているかを読むための資料です。型番から入って、ゲートの組み方（`patterns/`）とトランジスタの組み方（`families/`）の 2 つの深さへたどれます。**
 
-「この機能はゲートでどう組まれているか」（構造の型）と「このゲートはトランジスタでどう組まれているか」（物理構造）を、KiCAD で描き直した図と短い解説で押さえます。構成と規則は、74 系を扱う [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures) にそろえています。
+図はどれも一次資料を目視して KiCAD で描き直したもので、接続はスクリプトで照合しています。構成と規則は、74 系を扱う [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures) にそろえています。
 
-型番の一覧・機能・資料の出典は [4000SeriesCollection](https://github.com/radiann-kswg/4000SeriesCollection) を参照してください。
+![型番から parts/ に入り、ゲートレベルの patterns/ とトランジスタレベルの families/ へ分かれる。トランスミッションゲートは実物の構造、2 経路の選択、ラッチの順に 3 頁で読む](docs/design/images/repo_map.png)
 
-## いまの状態
+## 何がわかるか
 
-骨組みだけです（2026-12-12）。図と解説はまだありません。最初に扱う範囲と進み具合は [`docs/DECISIONS.md`](docs/DECISIONS.md) に書いています。
+| 知りたいこと | 見る頁 |
+| --- | --- |
+| 2 入力 NAND（CD4011B）・NOR（CD4001B）の中身 | [`families/cmos_4000b/`](families/cmos_4000b/README.md) |
+| すべての入力に付く保護回路 | [`families/cmos_4000b/` の入力保護](families/cmos_4000b/README.md#入力保護) |
+| 1 段だけで反転するインバータ（CD4069UB） | [`families/cmos_4000ub/`](families/cmos_4000ub/README.md) |
+| アナログスイッチ（CD4066B）の信号経路 | [`families/cmos_4000b/transmission_gate.md`](families/cmos_4000b/transmission_gate.md) |
+| トランスミッションゲートで組むセレクタとラッチ | [`patterns/`](patterns/README.md) |
+| 手元の型番から | [`parts/`](parts/README.md) |
+
+ピン配置・真理値表・電気特性・入手情報は、ここでは扱いません。[4000SeriesCollection](https://github.com/radiann-kswg/4000SeriesCollection) の型番頁を見てください。
+
+## 4000B と 4000UB の違い
+
+![4000B の CD4011B は入力の反転・NOR の形の中段・出力の反転の 3 段、4000UB の CD4069UB と 74HC00 は 1 段。入力保護は段に数えない](docs/design/images/buffered_vs_unbuffered.png)
+
+4000B のゲートは、論理としては 1 回の演算でも中で 3 段を通ります。出力を駆動するのはいつも最後の 1 対なので、入力の組み合わせで出力の強さの形が変わりません。末尾が UB の品種は 1 段だけで、増幅率が低いぶん、帰還をかけるアナログ的な使い方に向きます。
 
 ## まず読む
 
-| 読み始めるところ | 入口 |
-| --- | --- |
-| 型番から | [`parts/README.md`](parts/README.md) |
-| 機能（構造の型）から | [`patterns/README.md`](patterns/README.md) |
-| ファミリ（物理構造）から | [`families/README.md`](families/README.md) |
-| 決定事項と進み具合 | [`docs/DECISIONS.md`](docs/DECISIONS.md) |
-| 作業の規則 | [`AGENTS.md`](AGENTS.md) |
+![回路図の記号 9 つ: P チャネルと N チャネルの MOSFET、直列と並列、VDD と VSS、同じ名前のラベル、上線つきの名前、ダイオードと抵抗、トランスミッションゲート、読む順番](docs/design/images/reading_guide.png)
 
-## 74 系との関係
+1. 上の図で記号の読み方を押さえます。
+2. [`parts/40x11.md`](parts/40x11.md) を開き、型番から構造の頁へのたどり方を見ます。
+3. [`families/cmos_4000b/`](families/cmos_4000b/README.md) の NAND を「左から読む」の順に追い、真理値表と見比べます。
+4. [`families/cmos_4000ub/`](families/cmos_4000ub/README.md) のインバータと段の数を比べます。
+
+## いまの状態
+
+2026-12-12 時点で、`families/` に 4000B の 4 図（NAND・NOR・入力保護・トランスミッションゲート）と 4000UB の 1 図、`patterns/` に 2 図（セレクタ・D ラッチ）があり、すべて `scripts/verify_logic.py` の照合を通っています。`parts/` は分類ごとに型番を足しています。決定事項と進み具合は [`docs/DECISIONS.md`](docs/DECISIONS.md) にあります。
+
+<details>
+<summary>構成</summary>
+
+| ディレクトリ | 中身 |
+| --- | --- |
+| `families/` | ファミリ別の物理構造（トランジスタレベル）。`README.md`・`*.kicad_sch`・`svg/` |
+| `patterns/` | 構造の型（ゲートレベル、一般論）。番号は Collection のマスターの分類と共通 |
+| `parts/` | 型番別の補足。型番の書き方は Collection と同じ `40x11`・`45x11` |
+| `scripts/`・`lib/` | 図の生成と照合（7400SeriesStructures から写したもの） |
+| `docs/design/images/` | この README の概要の図（回路の図ではない）。[約束](docs/design/images/README.md) |
+
+</details>
+
+<details>
+<summary>図の再生成と照合</summary>
+
+KiCAD 10 の `kicad-cli` が要ります。リポジトリ直下で次の順に実行し、`verify_logic.py` が 0 failure になることを確かめます。
+
+```
+python scripts/gen_sch.py
+python scripts/export_svg.py
+python scripts/verify_logic.py
+```
+
+`verify_logic.py` は、図のネットの分かれ方を図定義の照合表と比べ、ゲートレベルの図は真理値表や状態の遷移を模擬し、ERC も通します。詳しい規則は [`AGENTS.md`](AGENTS.md) にあります。
+
+</details>
+
+<details>
+<summary>74 系・4000SeriesCollection との関係</summary>
 
 - 74HC4049 のような「4000 由来の 74 系」（`74x40nn`）のファミリ構造（74HC など）は 7400SeriesStructures にあります。ここでは扱いません。
 - 4000B の実品（CD4xxxB・HEF4xxxB・MC14xxxB・TC4xxxB など）の構造がこのリポジトリの対象です。
+- 4000SeriesCollection はこのリポジトリをサブモジュールとして持ちます。このリポジトリからは Collection を URL で参照します（[`docs/DECISIONS.md`](docs/DECISIONS.md) S4・S9）。
+
+</details>
 
 ## ライセンス
 
 - 本体: [MIT License](LICENSE)
 - `SOUL.md`（会話用のキャラクター設定）: CC BY-NC 4.0。条件は [`ROLEPLAY-LICENSE.md`](ROLEPLAY-LICENSE.md)
+- 概要の図の書体（マルミーニャ・でんきチップ）: SIL OFL 1.1。画像に描いただけで、フォントのファイルは含みません
