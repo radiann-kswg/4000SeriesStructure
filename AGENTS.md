@@ -1,7 +1,7 @@
 # AGENTS.md — 4000SeriesStructure（全エージェント共通指示）
 
 4000 シリーズ IC（CMOS 4000B / 4000UB）の **電気電子回路構造** を、ロジックファミリ別の物理構造（トランジスタレベル）と、型番横断で使い回せる「構造の型」（ゲートレベル）としてまとめる資料リポジトリ。
-型番の資料は [4000SeriesCollection](https://github.com/radiann-kswg/4000SeriesCollection)（以下 Collection）が持つ。互いに URL で参照し、サブモジュールにはしない。構成と規則は [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures) にそろえ、単独の読み物としても成立させる。
+型番の資料は [4000SeriesCollection](https://github.com/radiann-kswg/4000SeriesCollection)（以下 Collection）が持つ。Collection はこのリポジトリをサブモジュールとして持ち、このリポジトリからは Collection を URL で参照する（片方向。`docs/DECISIONS.md` S4・S9）。構成と規則は [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures) にそろえ、単独の読み物としても成立させる。
 
 ## 指示ファイルの構成（SSOT）
 

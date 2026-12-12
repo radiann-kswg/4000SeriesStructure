@@ -7,11 +7,12 @@
 | S1 | 4000 シリーズの内部回路構造は、7400SeriesStructures に足さず別リポジトリ `4000SeriesStructure` にする（2026-12-12 所有者の決定。GitHub のリポジトリは所有者が作成、public） |
 | S2 | 構成・規則・ライセンス・`.gitignore` は 7400SeriesStructures と同じにする。粒度は `families/`（トランジスタレベル）＋ `patterns/`（ゲートレベル）＋ `parts/`（型番別の補足）。言語は日本語、本体は MIT、`SOUL.md` は CC BY-NC 4.0 |
 | S3 | ファミリは `cmos_4000b`（バッファ付き）と `cmos_4000ub`（アンバッファ）。74HC など 74 系ファミリの構造は 7400SeriesStructures にあるので写さない |
-| S4 | 4000SeriesCollection とは互いに URL で参照し、サブモジュールにしない（入れ子の重複を避ける。Collection 側の `AGENTS.md` と同じ方針）。型番の書き方は Collection と同じ `40x11`・`45x11` の形、`patterns/` の番号は Collection のマスターの Category と共通 |
+| S4 | このリポジトリは 4000SeriesCollection をサブモジュールにせず、URL で参照する。逆向きは S9。型番の書き方は Collection と同じ `40x11`・`45x11` の形、`patterns/` の番号は Collection のマスターの Category と共通 |
 | S5 | 図は 7400SeriesStructures と同じ方式（`scripts/gen_sch.py` の図定義から `.kicad_sch` を生成、SVG を書き出してコミット、`scripts/verify_logic.py` で照合）。生成器は 7400SeriesStructures から写して使う（サブモジュールで共有しない） |
 | S6 | 出典は二段構え（`families` は一次資料の DocID / Rev / 頁を併記して描き直す、`patterns` は一般論と明記）。図表・文章は転載しない |
 | S7 | Collection の `getstarting/`（私物の台帳）は参照しない |
 | S8 | 仮想 IC（Unity / .NET / JavaScript）は当面入れない。入れるときはここに決定を足す |
+| S9 | 4000SeriesCollection はこのリポジトリをサブモジュールとして持つ（2026-12-12 所有者の指示。7400SeriesCollection が 7400SeriesStructures を `structures/` に持つのと同じ形）。片方向で、このリポジトリは Collection を持たない（入れ子の重複を避ける）。導入は Collection 側の作業。サブモジュールが指せるよう、main は push 済みの状態を保つ |
 
 ## 最初に扱う範囲
 
@@ -27,3 +28,4 @@
 - 2026-12-12: 骨組み（規則・ライセンス・目次）を置いた。
 - 2026-12-12: 7400SeriesStructures から生成器（`gen_sch.py`・`gen_lib.py`・`export_svg.py`・`verify_logic.py`）と `lib/structures.kicad_sym` を写した。図の定義は空（`figures_cmos.py` は CMOS の補助関数だけ、`figures_gates.py` は `comb()` だけ）。`gen_lib.py` で再生成した記号は写し元と generator の名前以外一致。図 0 枚で `verify_logic.py` が 0 failure。試しの図（CMOS インバータ 1 段と NAND 1 個、コミットしない）でネットの照合・ERC・真理値表の模擬が通ることを確かめた。図と `docs/design/images/` はまだ無い。
 - 2026-12-12: `families/cmos_4000b/` に 2 入力 NAND（CD4011B）・2 入力 NOR（CD4001B）・入力保護の図と README、`parts/` に 40x01・40x11・40x69 を足した（Claude）。どれも TI の原図を目視して描き直し、ネットの照合と ERC が通る。トランジスタレベルの図の真理値表は手で求めたもので、模擬はしていない。
+- 2026-12-12: Codex 作成の CD4066B・CD4069UB の図、TG で組むセレクタと D ラッチ、`parts/` の分類 08〜99 を足した（`1e4aa93`、Claude がまとめてコミット）。全 7 図で `verify_logic.py` が 0 failure、相対リンクの切れ 0。
