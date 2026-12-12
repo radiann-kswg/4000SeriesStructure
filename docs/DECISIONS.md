@@ -7,7 +7,7 @@
 | S1 | 4000 シリーズの内部回路構造は、7400SeriesStructures に足さず別リポジトリ `4000SeriesStructure` にする（2026-12-12 所有者の決定。GitHub のリポジトリは所有者が作成、public） |
 | S2 | 構成・規則・ライセンス・`.gitignore` は 7400SeriesStructures と同じにする。粒度は `families/`（トランジスタレベル）＋ `patterns/`（ゲートレベル）＋ `parts/`（型番別の補足）。言語は日本語、本体は MIT、`SOUL.md` は CC BY-NC 4.0 |
 | S3 | ファミリは `cmos_4000b`（バッファ付き）と `cmos_4000ub`（アンバッファ）。74HC など 74 系ファミリの構造は 7400SeriesStructures にあるので写さない |
-| S4 | このリポジトリは 4000SeriesCollection をサブモジュールにせず、URL で参照する。逆向きは S9。型番の書き方は Collection と同じ `40x11`・`45x11` の形、`patterns/` の番号は Collection のマスターの Category と共通 |
+| S4 | このリポジトリは 4000SeriesCollection をサブモジュールにせず、URL で参照する。逆向きは S9。汎用型番は Collection と共通の4桁または5桁の数字列（4011・4511・40103 など）、`patterns/` の番号は Collection のマスターの Category と共通 |
 | S5 | 図は 7400SeriesStructures と同じ方式（`scripts/gen_sch.py` の図定義から `.kicad_sch` を生成、SVG を書き出してコミット、`scripts/verify_logic.py` で照合）。生成器は 7400SeriesStructures から写して使う（サブモジュールで共有しない） |
 | S6 | 出典は二段構え（`families` は一次資料の DocID / Rev / 頁を併記して描き直す、`patterns` は一般論と明記）。図表・文章は転載しない |
 | S7 | Collection の `getstarting/`（私物の台帳）は参照しない |
@@ -19,7 +19,7 @@
 - `families/cmos_4000b/`: 2 入力 NAND（CD4011B）と 2 入力 NOR（CD4001B）の 1 ゲート分、入力保護回路
 - `families/cmos_4000ub/`: アンバッファインバータ（CD4069UB）
 - `families/cmos_4000b/`: トランスミッションゲート（CD4066B）
-- `parts/`: 上の 4 型番（`40x11`・`40x01`・`40x69`・`40x66`）
+- `parts/`: 上の 4 型番（`4011`・`4001`・`4069`・`4066`）
 
 どの図も、一次資料の該当頁を目視してから描く。読み取れない事項は断定しない。
 
@@ -27,6 +27,7 @@
 
 - 2026-12-12: 骨組み（規則・ライセンス・目次）を置いた。
 - 2026-12-12: 7400SeriesStructures から生成器（`gen_sch.py`・`gen_lib.py`・`export_svg.py`・`verify_logic.py`）と `lib/structures.kicad_sym` を写した。図の定義は空（`figures_cmos.py` は CMOS の補助関数だけ、`figures_gates.py` は `comb()` だけ）。`gen_lib.py` で再生成した記号は写し元と generator の名前以外一致。図 0 枚で `verify_logic.py` が 0 failure。試しの図（CMOS インバータ 1 段と NAND 1 個、コミットしない）でネットの照合・ERC・真理値表の模擬が通ることを確かめた。図と `docs/design/images/` はまだ無い。
-- 2026-12-12: `families/cmos_4000b/` に 2 入力 NAND（CD4011B）・2 入力 NOR（CD4001B）・入力保護の図と README、`parts/` に 40x01・40x11・40x69 を足した（Claude）。どれも TI の原図を目視して描き直し、ネットの照合と ERC が通る。トランジスタレベルの図の真理値表は手で求めたもので、模擬はしていない。
+- 2026-12-12: `families/cmos_4000b/` に 2 入力 NAND（CD4011B）・2 入力 NOR（CD4001B）・入力保護の図と README、`parts/` に 4001・4011・4069 を足した（Claude）。どれも TI の原図を目視して描き直し、ネットの照合と ERC が通る。トランジスタレベルの図の真理値表は手で求めたもので、模擬はしていない。
 - 2026-12-12: Codex 作成の CD4066B・CD4069UB の図、TG で組むセレクタと D ラッチ、`parts/` の分類 08〜99 を足した（`1e4aa93`、Claude がまとめてコミット）。全 7 図で `verify_logic.py` が 0 failure、相対リンクの切れ 0。
 - 2026-12-12: README を初見向けに組み直し、概要の図 3 枚（`docs/design/images/` の `repo_map.png`・`buffered_vs_unbuffered.png`・`reading_guide.png`、基板の見た目）を足した（Claude。キャンバス「リポジトリ README 図解」の頁「4000SeriesStructure」）。
+- 2026-12-12　Collection と同時に汎用型番を数字だけの文字列に統一した。例えば CD4011BE は `parts/4011.md` から Collection の `usage/parts/4011/4011.md` へたどれる。55 件のファイル名、目次、相互リンクを更新した。実型番と 74 系の番号は維持した。

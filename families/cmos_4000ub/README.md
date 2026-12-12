@@ -4,7 +4,7 @@
 
 ![入力保護の後でP1とN1のゲートが同じ信号を受け、両ドレインの接続点が出力になる](svg/inverter.svg)
 
-[KiCad 回路図](inverter.kicad_sch) · [4000 系の物理構造](../README.md) · [40x69 の資料](https://github.com/radiann-kswg/4000SeriesCollection/blob/main/usage/parts/40x69/40x69.md)
+[KiCad 回路図](inverter.kicad_sch) · [4000 系の物理構造](../README.md) · [4069 の資料](https://github.com/radiann-kswg/4000SeriesCollection/blob/main/usage/parts/4069/4069.md)
 
 ## 左から読む
 

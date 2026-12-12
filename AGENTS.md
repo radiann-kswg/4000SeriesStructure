@@ -35,7 +35,7 @@
 ```
 families/{family}/      物理構造（ファミリ別）: README.md + *.kicad_sch + svg/*.svg
 patterns/{NN_name}/     構造の型（ゲートレベル）: 番号は Collection のマスターの Category（7400SeriesCollection の usage/ カテゴリ番号）と同じ
-parts/40xNN.md          型番別の補足（必要になった型番だけ。型番の書き方は Collection と同じ `40x11`・`45x11` の形）
+parts/{番号}.md          型番別の補足（必要になった型番だけ。型番の書き方は Collection と同じ `4011`・`4511` の形）
 lib/structures.kicad_sym  KiCAD 標準ライブラリに無いシンボルだけ
 scripts/gen_lib.py      lib/structures.kicad_sym を生成
 scripts/gen_sch.py      図の定義（Python）→ 全 .kicad_sch を生成。定義は gen_sch.py 本体のほか
@@ -64,7 +64,7 @@ docs/design/images/     概要の図（PNG）。回路の図ではなく、Claud
 ## 出典ルール（二段構え）
 
 - **物理構造（families）**: データシートの "schematic of inputs and outputs" 相当の節やメーカーのアプリケーションノートを出典とし、**メーカー / 型番 / DocID / Revision / 参照日 / 頁** を README に併記する。読み取れない事項は断定しない。
-- **構造の型（patterns）**: 教科書的な一般知識として扱い、一次資料の照合は不要。ただし「一般論」と明記し、特定型番に結び付ける箇所は Collection 側のチートシート（`usage/parts/{40xNN}/{40xNN}.md`）と、マスター `overview/4000_series_ic_overview.json` で `Verified: true` の内容を参照する。
+- **構造の型（patterns）**: 教科書的な一般知識として扱い、一次資料の照合は不要。ただし「一般論」と明記し、特定型番に結び付ける箇所は Collection 側のチートシート（`usage/parts/{番号}/{番号}.md`）と、マスター `overview/4000_series_ic_overview.json` で `Verified: true` の内容を参照する。
 - 定数（抵抗値など）は「典型値」と明記する。ファミリ／メーカーで異なるため、断定が必要なら出典付きで型番を特定する。
 - データシートの図表・文章は転載しない。要点を自分の言葉で要約し、リンクで誘導する。
 

@@ -4,7 +4,7 @@
 
 ![AとBをつなぐP1・N1の並列経路と、ウェルをAまたはVSSへ切り替える補助回路](svg/transmission_gate.svg)
 
-[KiCad 回路図](transmission_gate.kicad_sch) · [40x66](../../parts/40x66.md) · [2経路の選択に使う例](../../patterns/07_data_selectors_mux_demux/README.md)
+[KiCad 回路図](transmission_gate.kicad_sch) · [4066](../../parts/4066.md) · [2経路の選択に使う例](../../patterns/07_data_selectors_mux_demux/README.md)
 
 ## 信号の通り道を追う
 

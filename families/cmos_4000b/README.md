@@ -15,7 +15,7 @@
 
 ![A と B をそれぞれ反転し、直列の P3・P4 と並列の N3・N4 で受け、最後に P5・N5 で反転して Y を出す](svg/nand_gate.svg)
 
-[KiCad 回路図](nand_gate.kicad_sch) · [40x11](../../parts/40x11.md)
+[KiCad 回路図](nand_gate.kicad_sch) · [4011](../../parts/4011.md)
 
 ### 左から読む
 
@@ -36,7 +36,7 @@
 
 ![A と B をそれぞれ反転し、並列の P3・P4 と直列の N3・N4 で受け、最後に P5・N5 で反転して Y を出す](svg/nor_gate.svg)
 
-[KiCad 回路図](nor_gate.kicad_sch) · [40x01](../../parts/40x01.md)
+[KiCad 回路図](nor_gate.kicad_sch) · [4001](../../parts/4001.md)
 
 ### 左から読む
 

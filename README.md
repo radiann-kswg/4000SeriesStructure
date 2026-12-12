@@ -6,6 +6,8 @@
 
 ![型番から parts/ に入り、ゲートレベルの patterns/ とトランジスタレベルの families/ へ分かれる。トランスミッションゲートは実物の構造、2 経路の選択、ラッチの順に 3 頁で読む](docs/design/images/repo_map.png)
 
+型番は数字だけで引けます。たとえば CD4011BE の構造は [4011](parts/4011.md)、ピン配置の確認先は [Collection の 4011](https://github.com/radiann-kswg/4000SeriesCollection/blob/main/usage/parts/4011/4011.md) です。
+
 ## 何がわかるか
 
 | 知りたいこと | 見る頁 |
@@ -30,7 +32,7 @@
 ![回路図の記号 9 つ: P チャネルと N チャネルの MOSFET、直列と並列、VDD と VSS、同じ名前のラベル、上線つきの名前、ダイオードと抵抗、トランスミッションゲート、読む順番](docs/design/images/reading_guide.png)
 
 1. 上の図で記号の読み方を押さえます。
-2. [`parts/40x11.md`](parts/40x11.md) を開き、型番から構造の頁へのたどり方を見ます。
+2. [`parts/4011.md`](parts/4011.md) を開き、型番から構造の頁へのたどり方を見ます。
 3. [`families/cmos_4000b/`](families/cmos_4000b/README.md) の NAND を「左から読む」の順に追い、真理値表と見比べます。
 4. [`families/cmos_4000ub/`](families/cmos_4000ub/README.md) のインバータと段の数を比べます。
 
@@ -45,7 +47,7 @@
 | --- | --- |
 | `families/` | ファミリ別の物理構造（トランジスタレベル）。`README.md`・`*.kicad_sch`・`svg/` |
 | `patterns/` | 構造の型（ゲートレベル、一般論）。番号は Collection のマスターの分類と共通 |
-| `parts/` | 型番別の補足。型番の書き方は Collection と同じ `40x11`・`45x11` |
+| `parts/` | 型番別の補足。型番の書き方は Collection と同じ `4011`・`4511` |
 | `scripts/`・`lib/` | 図の生成と照合（7400SeriesStructures から写したもの） |
 | `docs/design/images/` | この README の概要の図（回路の図ではない）。[約束](docs/design/images/README.md) |
 
