@@ -1,0 +1,27 @@
+# 決定事項
+
+7400SeriesStructures の `docs/DECISIONS.md`（D1〜D16）を土台にし、このリポジトリで決めたことを書く。変更するときはここを更新する。
+
+| # | 決定 |
+|---|---|
+| S1 | 4000 シリーズの内部回路構造は、7400SeriesStructures に足さず別リポジトリ `4000SeriesStructure` にする（2026-12-12 所有者の決定。GitHub のリポジトリは所有者が作成、public） |
+| S2 | 構成・規則・ライセンス・`.gitignore` は 7400SeriesStructures と同じにする。粒度は `families/`（トランジスタレベル）＋ `patterns/`（ゲートレベル）＋ `parts/`（型番別の補足）。言語は日本語、本体は MIT、`SOUL.md` は CC BY-NC 4.0 |
+| S3 | ファミリは `cmos_4000b`（バッファ付き）と `cmos_4000ub`（アンバッファ）。74HC など 74 系ファミリの構造は 7400SeriesStructures にあるので写さない |
+| S4 | 4000SeriesCollection とは互いに URL で参照し、サブモジュールにしない（入れ子の重複を避ける。Collection 側の `AGENTS.md` と同じ方針）。型番の書き方は Collection と同じ `40x11`・`45x11` の形、`patterns/` の番号は Collection のマスターの Category と共通 |
+| S5 | 図は 7400SeriesStructures と同じ方式（`scripts/gen_sch.py` の図定義から `.kicad_sch` を生成、SVG を書き出してコミット、`scripts/verify_logic.py` で照合）。生成器は 7400SeriesStructures から写して使う（サブモジュールで共有しない） |
+| S6 | 出典は二段構え（`families` は一次資料の DocID / Rev / 頁を併記して描き直す、`patterns` は一般論と明記）。図表・文章は転載しない |
+| S7 | Collection の `getstarting/`（私物の台帳）は参照しない |
+| S8 | 仮想 IC（Unity / .NET / JavaScript）は当面入れない。入れるときはここに決定を足す |
+
+## 最初に扱う範囲（予定。どれも未着手）
+
+- `families/cmos_4000b/`: 2 入力 NAND（CD4011B）と 2 入力 NOR（CD4001B）の 1 ゲート分、入力保護回路
+- `families/cmos_4000ub/`: アンバッファインバータ（CD4069UB）
+- `families/cmos_4000b/`: トランスミッションゲート（CD4066B）
+- `parts/`: 上の 4 型番（`40x11`・`40x01`・`40x69`・`40x66`）
+
+どの図も、一次資料の該当頁を目視してから描く。読み取れない事項は断定しない。
+
+## 進み具合
+
+- 2026-12-12: 骨組み（規則・ライセンス・目次）を置いた。`scripts/`・`lib/`・図・`docs/design/images/` はまだ無い。
