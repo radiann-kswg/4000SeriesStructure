@@ -48,7 +48,7 @@ docs/design/images/     概要の図（PNG）。回路の図ではなく、Claud
 
 `families/` のディレクトリ名は 7400SeriesStructures と同じ `{技術}_{ファミリ接尾辞}` の形で、`cmos_4000b`（バッファ付き B シリーズ）と `cmos_4000ub`（アンバッファ UB シリーズ）を使う。旧 A シリーズを扱うことになったら `cmos_4000a` を足す。
 
-`scripts/` と `lib/` は 7400SeriesStructures のものを写して使う（まだ置いていない。状況は `docs/DECISIONS.md`）。74HC など 74 系ファミリの構造は 7400SeriesStructures が持つので、ここには写さず URL で参照する。
+`scripts/` と `lib/` は 7400SeriesStructures から写したもの（2026-12-12。74 系の図の定義は写していない）。生成器や記号を直すときはこのリポジトリの写しを直し、7400SeriesStructures へ戻すかはその都度決める。図を足す手順は `python scripts/gen_sch.py` → `python scripts/export_svg.py` → `python scripts/verify_logic.py`（0 failure まで）。74HC など 74 系ファミリの構造は 7400SeriesStructures が持つので、ここには写さず URL で参照する。
 
 ## 図（KiCAD）のルール
 

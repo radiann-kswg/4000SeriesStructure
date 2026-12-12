@@ -24,4 +24,5 @@
 
 ## 進み具合
 
-- 2026-12-12: 骨組み（規則・ライセンス・目次）を置いた。`scripts/`・`lib/`・図・`docs/design/images/` はまだ無い。
+- 2026-12-12: 骨組み（規則・ライセンス・目次）を置いた。
+- 2026-12-12: 7400SeriesStructures から生成器（`gen_sch.py`・`gen_lib.py`・`export_svg.py`・`verify_logic.py`）と `lib/structures.kicad_sym` を写した。図の定義は空（`figures_cmos.py` は CMOS の補助関数だけ、`figures_gates.py` は `comb()` だけ）。`gen_lib.py` で再生成した記号は写し元と generator の名前以外一致。図 0 枚で `verify_logic.py` が 0 failure。試しの図（CMOS インバータ 1 段と NAND 1 個、コミットしない）でネットの照合・ERC・真理値表の模擬が通ることを確かめた。図と `docs/design/images/` はまだ無い。
