@@ -13,7 +13,7 @@
 | S7 | Collection の `getstarting/`（私物の台帳）は参照しない |
 | S8 | 仮想 IC（Unity / .NET / JavaScript）は当面入れない。入れるときはここに決定を足す |
 
-## 最初に扱う範囲（予定。どれも未着手）
+## 最初に扱う範囲
 
 - `families/cmos_4000b/`: 2 入力 NAND（CD4011B）と 2 入力 NOR（CD4001B）の 1 ゲート分、入力保護回路
 - `families/cmos_4000ub/`: アンバッファインバータ（CD4069UB）
@@ -26,3 +26,4 @@
 
 - 2026-12-12: 骨組み（規則・ライセンス・目次）を置いた。
 - 2026-12-12: 7400SeriesStructures から生成器（`gen_sch.py`・`gen_lib.py`・`export_svg.py`・`verify_logic.py`）と `lib/structures.kicad_sym` を写した。図の定義は空（`figures_cmos.py` は CMOS の補助関数だけ、`figures_gates.py` は `comb()` だけ）。`gen_lib.py` で再生成した記号は写し元と generator の名前以外一致。図 0 枚で `verify_logic.py` が 0 failure。試しの図（CMOS インバータ 1 段と NAND 1 個、コミットしない）でネットの照合・ERC・真理値表の模擬が通ることを確かめた。図と `docs/design/images/` はまだ無い。
+- 2026-12-12: `families/cmos_4000b/` に 2 入力 NAND（CD4011B）・2 入力 NOR（CD4001B）・入力保護の図と README、`parts/` に 40x01・40x11・40x69 を足した（Claude）。どれも TI の原図を目視して描き直し、ネットの照合と ERC が通る。トランジスタレベルの図の真理値表は手で求めたもので、模擬はしていない。

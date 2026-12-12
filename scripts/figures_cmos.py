@@ -55,8 +55,121 @@ def _cmos_out(s, node, xd, vcc, gnd):
     w((xd, y), (xd + 10.16, y)); s.label("Y", round(xd + 10.16, 2), y, side="right")
 
 
+# ------------------------------------------------------------------ cmos_4000b (Claude, 2026-12-12)
+VDD, VSS, ROW = 30.48, 86.36, 58.42
+
+
+def _rails_dd(s, x_end):
+    """VDD and VSS rails from x = 25.4 mm (4000-series naming)."""
+    vdd = s.sym("power:VDD", "#PWR01", "VDD", 25.4, VDD)
+    vss = s.sym("power:VSS", "#PWR02", "VSS", 25.4, VSS)
+    s.wire(vdd["1"], (x_end, VDD)); s.wire(vss["1"], (x_end, VSS))
+    s.label("VDD", 25.4, VDD); s.label("VSS", 25.4, VSS)
+
+
+def _stub(s, pin, name, right=False):
+    """Short labelled wire on a gate pin (to the left, or to the right for mirrored parts)."""
+    end = (round(pin[0] + (5.08 if right else -5.08), 2), pin[1])
+    s.wire(pin, end); s.label(name, end[0], end[1], side="right" if right else "left")
+
+
+def _input_inverters(s):
+    """Inverters 1 (A) and 2 (B) that buffer the two inputs; outputs labelled ~A / ~B."""
+    for k, x, name in ((1, 38.1, "A"), (2, 71.12, "B")):
+        i, o = _inv(s, k, x, ROW, VDD, VSS)
+        a = (round(i[0] - 5.08, 2), ROW)
+        s.wire(a, i); s.label(name, a[0], a[1])
+        b = (round(o[0] + 5.08, 2), ROW)
+        s.wire(o, b); s.label("~{%s}" % name, b[0], b[1], side="right")
+
+
+def _output_inverter(s, x_node, x):
+    """Inverter 5 driven from the core node X at (x_node, ROW); output labelled Y."""
+    i, o = _inv(s, 5, x, ROW, VDD, VSS)
+    s.wire((x_node, ROW), i)
+    s.wire(o, (round(o[0] + 7.62, 2), ROW)); s.label("Y", round(o[0] + 7.62, 2), ROW, side="right")
+    return o
+
+
+def cd4011b_nand(s):
+    # one gate of CD4011B: TI SCHS021D (Rev. Sept. 2003), Fig. 7 "Schematic and logic diagrams for CD4011B"
+    s.autoj = True
+    w = s.wire
+    _input_inverters(s)
+    x = 96.52; xc = x + 2.54
+    p3 = s.sym("Device:Q_PMOS", "P3", "", x, 40.64, mirror="x", ref_at=(x + 5.08, 38.74))
+    p4 = s.sym("Device:Q_PMOS", "P4", "", x, 53.34, mirror="x", ref_at=(x + 5.08, 51.44))
+    w(p3["S"], (xc, VDD)); w(p3["D"], p4["S"])   # P4 drain sits on node X (xc, ROW)
+    n3 = s.sym("Device:Q_NMOS", "N3", "", x, 71.12, ref_at=(x + 5.08, 69.22))
+    n4 = s.sym("Device:Q_NMOS", "N4", "", x + 15.24, 71.12, mirror="y", ref_at=(x + 17.78, 64.77))
+    w((xc, ROW), n3["D"]); w(n3["D"], n4["D"])
+    w(n3["S"], (xc, VSS)); w(n4["S"], (round(x + 12.7, 2), VSS))
+    _stub(s, p3["G"], "~{A}"); _stub(s, p4["G"], "~{B}"); _stub(s, n3["G"], "~{A}"); _stub(s, n4["G"], "~{B}", right=True)
+    o = _output_inverter(s, xc, x + 35.56)
+    _rails_dd(s, o[0])
+    s.text("CD4011B, one gate (after TI SCHS021D Fig. 7): buffered NAND.\\n"
+           "P1/N1, P2/N2 invert A and B. P3-P4 in series, N3||N4 in parallel:\\n"
+           "a NOR of ~A and ~B, so node X = A.B. P5/N5: Y = NOT(A.B).\\n"
+           "Input protection (separate figure) is omitted here.", 25.4, 104.14)
+
+
+def cd4001b_nor(s):
+    # one gate of CD4001B: TI SCHS015C (Rev. Aug. 2003), Fig. 5 "Schematic and logic diagrams for CD4001B"
+    s.autoj = True
+    w = s.wire
+    _input_inverters(s)
+    x = 96.52; xc = x + 2.54
+    p3 = s.sym("Device:Q_PMOS", "P3", "", x, 45.72, mirror="x", ref_at=(x + 5.08, 43.82))
+    p4 = s.sym("Device:Q_PMOS", "P4", "", x + 15.24, 45.72, rot=180, hide_ref=True)
+    s.text("P4", x + 17.78, 40.64)   # a rotated part would print its reference upside down
+    w(p3["S"], (xc, VDD)); w(p4["S"], (round(x + 12.7, 2), VDD))
+    w(p3["D"], p4["D"]); w(p3["D"], (xc, ROW))
+    n3 = s.sym("Device:Q_NMOS", "N3", "", x, 66.04, ref_at=(x + 5.08, 64.14))
+    n4 = s.sym("Device:Q_NMOS", "N4", "", x, 78.74, ref_at=(x + 5.08, 76.84))
+    w((xc, ROW), n3["D"]); w(n3["S"], n4["D"]); w(n4["S"], (xc, VSS))
+    _stub(s, p3["G"], "~{A}"); _stub(s, p4["G"], "~{B}", right=True); _stub(s, n3["G"], "~{A}"); _stub(s, n4["G"], "~{B}")
+    o = _output_inverter(s, xc, x + 35.56)
+    _rails_dd(s, o[0])
+    s.text("CD4001B, one gate (after TI SCHS015C Fig. 5): buffered NOR.\\n"
+           "P1/N1, P2/N2 invert A and B. P3||P4 in parallel, N3-N4 in series:\\n"
+           "a NAND of ~A and ~B, so node X = A+B. P5/N5: Y = NOT(A+B).\\n"
+           "Input protection (separate figure) is omitted here.", 25.4, 104.14)
+
+
+def cd4000b_input_protection(s):
+    # input network drawn in TI SCHS021D Fig. 7 / SCHS015C Fig. 5 ("all inputs are protected by CMOS protection network")
+    s.autoj = True
+    w = s.wire
+    s.label("IN", 25.4, ROW); w((25.4, ROW), (35.56, ROW))
+    for x, (ku, kd) in ((35.56, ("D1", "D2")), (55.88, ("D3", "D4"))):
+        du = s.sym("Device:D", ku, "", x, ROW - 10.16, rot=270, ref_at=(x + 1.91, ROW - 11.43))
+        dd = s.sym("Device:D", kd, "", x, ROW + 10.16, rot=270, ref_at=(x + 1.91, ROW + 8.89))
+        w(du["K"], (x, VDD)); w(du["A"], (x, ROW)); w((x, ROW), dd["K"]); w(dd["A"], (x, VSS))
+    r = s.sym("Device:R", "R1", "", 45.72, ROW, rot=90, ref_at=(44.45, ROW - 3.81))
+    w((35.56, ROW), r["1"]); w(r["2"], (55.88, ROW))
+    i, o = _inv(s, 1, 73.66, ROW, VDD, VSS)
+    w((55.88, ROW), i)
+    w(o, (86.36, ROW)); s.label("to logic", 86.36, ROW, side="right")
+    _rails_dd(s, 76.2)
+    s.text("4000B input protection (TI SCHS021D Fig. 7, SCHS015C Fig. 5).\\n"
+           "Two clamp-diode pairs to VDD/VSS with a series resistor R1\\n"
+           "between them, ahead of the first inverter P1/N1. No values in\\n"
+           "the source. A dashed line there joining D1 and D3 is not drawn.", 25.4, 104.14)
+
+
 FIGS = [
+    ("families/cmos_4000b/nand_gate.kicad_sch", 160.02, 114.3, "CD4011B NAND gate (buffered)", cd4011b_nand),
+    ("families/cmos_4000b/nor_gate.kicad_sch", 160.02, 114.3, "CD4001B NOR gate (buffered)", cd4001b_nor),
+    ("families/cmos_4000b/input_protection.kicad_sch", 116.84, 114.3, "4000B input protection", cd4000b_input_protection),
 ]
 
 NETS = {
+    "families/cmos_4000b/nand_gate.kicad_sch": [
+        "P1.G N1.G", "P1.D N1.D P3.G N3.G", "P2.G N2.G", "P2.D N2.D P4.G N4.G", "P3.D P4.S",
+        "P4.D N3.D N4.D P5.G N5.G", "P5.D N5.D", "P1.S P2.S P3.S P5.S", "N1.S N2.S N3.S N4.S N5.S"],
+    "families/cmos_4000b/nor_gate.kicad_sch": [
+        "P1.G N1.G", "P1.D N1.D P3.G N3.G", "P2.G N2.G", "P2.D N2.D P4.G N4.G", "N3.S N4.D",
+        "P3.D P4.D N3.D P5.G N5.G", "P5.D N5.D", "P1.S P2.S P3.S P4.S P5.S", "N1.S N2.S N4.S N5.S"],
+    "families/cmos_4000b/input_protection.kicad_sch": [
+        "R1.1 D1.A D2.K", "R1.2 D3.A D4.K P1.G N1.G", "P1.D N1.D", "D1.K D3.K P1.S", "D2.A D4.A N1.S"],
 }
