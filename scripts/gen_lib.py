@@ -155,6 +155,36 @@ R = lambda shape, y, name, num=None: pin("output", shape, 7.62, y, 180, 2.54, na
 CLR = pin("input", "inverted", 0, -7.62, 90, 2.54, "R", "R")
 
 
+def transmission_gate(low):
+    """Ideal bilateral path. A bubble selects the low-active control."""
+    outline = polyline((-3.81, 2.54), (3.81, -2.54), (3.81, 2.54),
+                       (-3.81, -2.54), (-3.81, 2.54))
+    graphics = [outline, polyline((0, 0), (0, 2.54))]
+    if low:
+        graphics.append(circle(0, 3.175))
+    return symbol("TG_N" if low else "TG", "TG", "Transmission gate", graphics, [
+        pin("passive", "line", -7.62, 0, 0, 3.81, "A", "A"),
+        pin("passive", "line", 7.62, 0, 180, 3.81, "B", "B"),
+        pin("input", "line", 0, 7.62, 270, 3.81 if low else 5.08, "EN", "EN")])
+
+
+def pass_fet(pmos):
+    """Pass device with separately routed body, unlike Device:Q_NMOS / Q_PMOS."""
+    graphics = [polyline((-3.81, 0), (-2.54, 0), (-2.54, -1.27)),
+                polyline((3.81, 0), (2.54, 0), (2.54, -1.27)),
+                polyline((-2.54, 0.76), (2.54, 0.76)),
+                polyline((0, 0.76), (0, 2.54)), polyline((0, -1.27), (0, -3.81))]
+    for x in (-2.54, 0, 2.54):
+        graphics.append(polyline((x - 0.91, -1.27), (x + 0.91, -1.27)))
+    tip, base = (-3.55, -2.28) if pmos else (-1.52, -2.79)
+    graphics.append(polyline((-0.64, base), (0, tip), (0.64, base)))
+    return symbol("PASS_P" if pmos else "PASS_N", "Q", "Four-terminal MOS switch", graphics, [
+        pin("passive", "line", -7.62, 0, 0, 3.81, "L", "L"),
+        pin("passive", "line", 7.62, 0, 180, 3.81, "R", "R"),
+        pin("passive", "line", 0, -5.08, 90, 1.27, "B", "B"),
+        pin("input", "line", 0, 5.08, 270, 2.54, "G", "G")])
+
+
 def main():
     old = open(LIB, encoding="utf-8").read()
     syms = [extract(old, n) for n in KEEP]
@@ -176,6 +206,7 @@ def main():
              box("DEC24", "2-to-4 line decoder, active-low enable and outputs",
                  [L("line", 3.81, "A"), L("line", 1.27, "B"), pin("input", "inverted", -7.62, -3.81, 0, 2.54, "~{G}", "G")]
                  + [R("inverted", y, "~{Y%d}" % i, "Y%d" % i) for i, y in enumerate((3.81, 1.27, -1.27, -3.81))])]
+    syms += [transmission_gate(False), transmission_gate(True), pass_fet(False), pass_fet(True)]
     head = '(kicad_symbol_lib\n\t(version 20251024)\n\t(generator "4000SeriesStructure")\n\t(generator_version "0.1")\n'
     body = "\n".join(("\t" + s if not s.startswith("\t") else s) for s in syms)
     with open(LIB, "w", encoding="utf-8", newline="\n") as fh:

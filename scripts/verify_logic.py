@@ -69,12 +69,21 @@ class Sim:
     def _step(self):
         v = lambda ref, pin: self.val[self.pin_net[(ref, pin)]]
         drive, state = {}, dict(self.state)
+        # An enabled TG joins its two nets. Resolve all drivers together, including
+        # external ones, so a disconnected terminal floats and contention is visible.
+        group = {n: {n} for n in self.val}
         def out(ref, pin, value): drive.setdefault(self.pin_net[(ref, pin)], []).append(value)
         for ref, (lib, part) in self.comps.items():
             m = re.fullmatch(r"(AND|NAND|OR|NOR|XOR)(\d)", part)
             if m: out(ref, "Y", GATES[m.group(1)]([v(ref, p) for p in "ABCD"[:int(m.group(2))]]))
             elif part == "NOT": out(ref, "O", NOT(v(ref, "I")))
             elif part in ("TRI", "TRI_N"): out(ref, "O", v(ref, "I") if v(ref, "EN") == (1 if part == "TRI" else 0) else None)
+            elif part in ("TG", "TG_N"):
+                if v(ref, "EN") == (1 if part == "TG" else 0):
+                    a, b = (self.pin_net[ref, end] for end in ("A", "B"))
+                    joined = group[a] | group[b]
+                    for net in joined:
+                        group[net] = joined
             elif part == "DLATCH":
                 if v(ref, "EN") == 1 and v(ref, "D") is not None: state[ref] = v(ref, "D")
                 out(ref, "Q", self.state[ref])
@@ -95,9 +104,10 @@ class Sim:
                     else: out(ref, "Y%d" % i, 0 if a + 2 * b == i else 1)
             else: raise AssertionError("no model for %s (%s)" % (part, ref))
         new = {}
+        for n, bit in self.forced.items():
+            drive.setdefault(n, []).append(bit)
         for n in self.val:
-            if n in self.forced: new[n] = self.forced[n]; continue
-            d = {x for x in drive.get(n, []) if x is not None}
+            d = {x for net in group[n] for x in drive.get(net, []) if x is not None}
             assert len(d) <= 1, "bus conflict on %s" % n
             new[n] = d.pop() if d else None
         changed = new != self.val or state != self.state

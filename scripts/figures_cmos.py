@@ -173,3 +173,79 @@ NETS = {
     "families/cmos_4000b/input_protection.kicad_sch": [
         "R1.1 D1.A D2.K", "R1.2 D3.A D4.K P1.G N1.G", "P1.D N1.D", "D1.K D3.K P1.S", "D2.A D4.A N1.S"],
 }
+
+
+# CD4069UB, TI SCHS054E, Fig. 10. The input clamp precedes the series resistor.
+def ub_inverter(s):
+    s.autoj = True
+    w = s.wire
+    s.text("CD4069UB    /    1 of 6     +     UNBUFFERED INVERTER", 12.7, 8.89, 1.75)
+    s.text("01    INPUT PROTECTION", 12.7, 16.51)
+    s.text("02    SINGLE STAGE", 67.31, 16.51)
+    vdd, vss = 27.94, 68.58
+    for rail, y, ref in (("VDD", vdd, "#PWR01"), ("VSS", vss, "#PWR02")):
+        s.sym("power:" + rail, ref, rail, 20.32, y)
+        s.text(rail, 12.7, y)
+        w((20.32, y), (30.48, y), (55.88, y), (78.74, y))
+    y = 48.26
+    s.label("A", 15.24, y)
+    r = s.sym("Device:R", "R1", "", 43.18, y, rot=90, ref_at=(41.91, 44.45))
+    w((15.24, y), (30.48, y), r["1"])
+    w(r["2"], (55.88, y))
+    for ref, x, cy, top, bottom in (
+            ("D1", 30.48, 38.1, vdd, y), ("D2", 30.48, 58.42, y, vss),
+            ("D3", 55.88, 38.1, vdd, y)):
+        d = s.sym("Device:D", ref, "", x, cy, rot=270, ref_at=(x + 2.54, cy - 1.27))
+        w((x, top), d["K"])
+        w(d["A"], (x, bottom))
+    a, b = _inv(s, 1, 76.2, y, vdd, vss, "PMOS", "NMOS")
+    w((55.88, y), a)
+    s.tout(b, "Y", 6)
+    s.text("A = 0    P1 on    Y = 1                     A = 1    N1 on    Y = 0", 12.7, 81.28)
+
+
+def bilateral(s):
+    # RCA File 1114 Fig. 1. The auxiliary pair is shown as one ideal TG.
+    s.autoj = True
+    w, p = s.wire, s.P
+    s.text("CD4066B    /    1 of 4     +     BILATERAL SWITCH", *p(5, 3), 1.75)
+    s.text("01    COMPLEMENTARY DRIVE", *p(5, 7))
+    s.text("02    SIGNAL PATH", *p(29, 7))
+    u = s.g("NOT", "U1", 10, 12)
+    v = s.g("NOT", "U2", 20, 12)
+    s.tin(u["I"], "C")
+    w(u["O"], p(15, 12), v["I"])
+    s.label("C_N", *p(15, 12))
+    s.tout(v["O"], "C_P")
+    pp = s.sym("structures:PASS_P", "P1", "", *p(36, 14), mirror="x", ref_at=p(38, 12))
+    nn = s.sym("structures:PASS_N", "N1", "", *p(36, 26), ref_at=p(38, 28))
+    for end, x, name, dx in (("L", 30, "A", -3), ("R", 42, "B", 3)):
+        w(pp[end], p(x, 14), p(x, 20), p(x, 26), nn[end])
+        w(p(x, 20), p(x + dx, 20))
+        s.label(name, *p(x + dx, 20), side="left" if dx < 0 else "right")
+    for device, terminal, name, y in ((pp, "B", "VDD", 10), (pp, "G", "C_N", 18),
+                                       (nn, "G", "C_P", 22), (nn, "B", "WELL", 30)):
+        w(device[terminal], p(36, y))
+        s.label(name, *p(36, y), side="right")
+    s.text("03    N1 WELL BIAS", *p(5, 19))
+    tg = s.sym("structures:TG", "TG1", "", *p(11, 25), ref_at=p(9, 27))
+    s.tin(tg["A"], "A")
+    s.label("C_P", *tg["EN"], side="right")
+    pull = s.sym("Device:Q_NMOS", "N2", "", *p(18, 30), ref_at=p(20, 29))
+    w(tg["B"], p(19, 25), pull["D"])
+    s.label("WELL", *p(19, 25), side="right")
+    s.tin(pull["G"], "C_N")
+    w(pull["S"], p(19, 34))
+    s.label("VSS", *p(19, 34), side="right")
+    s.text("C = 1    A <-> B    WELL = A", *p(29, 34))
+    s.text("C = 0    open        WELL = VSS", *p(29, 36))
+
+
+UB = "families/cmos_4000ub/inverter.kicad_sch"
+SW = "families/cmos_4000b/transmission_gate.kicad_sch"
+FIGS += [(UB, 109.22, 91.44, "CD4069UB inverter", ub_inverter),
+         (SW, 132.08, 101.6, "CD4066B bilateral switch", bilateral)]
+NETS[UB] = ["D1.A D2.K R1.1", "R1.2 D3.A P1.G N1.G", "D1.K D3.K P1.S",
+            "D2.A N1.S", "P1.D N1.D"]
+NETS[SW] = ["U1.I", "U1.O U2.I P1.G N2.G", "U2.O N1.G TG1.EN",
+            "P1.L N1.L TG1.A", "P1.R N1.R", "N1.B TG1.B N2.D", "N2.S", "P1.B"]
