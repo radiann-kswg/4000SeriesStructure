@@ -2,7 +2,7 @@
 
 **CMOS 4000 シリーズ（4000B / 4000UB）の汎用ロジック IC が、中でどう組まれているかを読むための資料です。型番から入って、ゲートの組み方（`patterns/`）とトランジスタの組み方（`families/`）の 2 つの深さへたどれます。**
 
-図はどれも一次資料を目視して KiCAD で描き直したもので、接続はスクリプトで照合しています。構成と規則は、74 系を扱う [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures) にそろえています。
+ゲートとトランジスタの回路図は、一次資料を目視して KiCad で描き直し、接続をスクリプトで照合しています。構成と規則は、74 系を扱う [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures) にそろえています。
 
 ![型番から parts/ に入り、ゲートレベルの patterns/ とトランジスタレベルの families/ へ分かれる。トランスミッションゲートは実物の構造、2 経路の選択、ラッチの順に 3 頁で読む](docs/design/images/repo_map.png)
 
@@ -19,7 +19,7 @@
 | トランスミッションゲートで組むセレクタとラッチ | [`patterns/`](patterns/README.md) |
 | 手元の型番から | [`parts/`](parts/README.md) |
 
-ピン配置・真理値表・電気特性・入手情報は、ここでは扱いません。[4000SeriesCollection](https://github.com/radiann-kswg/4000SeriesCollection) の型番頁を見てください。
+[型番索引](parts/README.md) から 139 型番の DIP 上面図と配線例を開けます。[4057](parts/4057.md) では演算から読出しへの切替、[4061](parts/4061.md) では番地の変更前後のチップ選択を追えます。真理値表や電気特性は各図の出典と [4000SeriesCollection](https://github.com/radiann-kswg/4000SeriesCollection) の照合記録を参照してください。
 
 ## 4000B と 4000UB の違い
 
