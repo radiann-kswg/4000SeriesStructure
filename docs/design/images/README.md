@@ -39,3 +39,8 @@
 | `parts/4093/schmitt_threshold.png` | FigSchmitt | `4093.md`・`40106.md` |
 | `parts/40181/alu_carry.png` | FigALU40181 | `40181.md`・`40182.md` |
 | `parts/40104/shift_fifo.png` | FigShiftFifo | `40104.md`・`40105.md` |
+| `parts/4020/divider_chain.png` | Fig4020Div | `4020.md`・`4060.md`・`4521.md` |
+| `parts/4538/retrigger.png` | Fig4538Retrig | `4538.md` |
+| `parts/40102/bcd_binary.png` | Fig40102Bcd | `40102.md`・`40103.md` |
+| `parts/4097/dual_select.png` | Fig4097Dual | `4052.md`・`4053.md`・`4097.md` |
+| `parts/4013/latch_edge.png` | Fig4013Latch | `4013.md`・`4027.md`・`4042.md` |
