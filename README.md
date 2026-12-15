@@ -38,7 +38,7 @@
 
 ## いまの状態
 
-2026-12-12 時点で、`families/` に 4000B の 4 図（NAND・NOR・入力保護・トランスミッションゲート）と 4000UB の 1 図、`patterns/` に 2 図（セレクタ・D ラッチ）があり、すべて `scripts/verify_logic.py` の照合を通っています。`parts/` は分類ごとに型番を足しています。決定事項と進み具合は [`docs/DECISIONS.md`](docs/DECISIONS.md) にあります。
+2026-12-15 時点で、`families/` に 4000B の 4 図（NAND・NOR・入力保護・トランスミッションゲート）と 4000UB の 1 図、`patterns/` に 2 図（セレクタ・D ラッチ）があり、すべて `scripts/verify_logic.py` の照合を通っています。[型番別の補足](parts/README.md) は全140型番から、照合した品種のデータシートと使用例に進めます。例として [4051](parts/4051.md)・[4052](parts/4052.md)・[4053](parts/4053.md) では、共通の選択線と独立に動く選択線の違いを比べられます。決定事項と進み具合は [`docs/DECISIONS.md`](docs/DECISIONS.md) にあります。
 
 <details>
 <summary>構成</summary>
