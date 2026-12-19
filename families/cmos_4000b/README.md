@@ -9,7 +9,7 @@
 | [入力保護](#入力保護) | ダイオード 2 対と直列抵抗。どの入力にも付く |
 | [トランスミッションゲート（CD4066B）](transmission_gate.md) | 制御で開閉する双方向の経路と、ウェルの切り替え |
 
-1 段だけで反転する 4000UB は [cmos_4000ub](../cmos_4000ub/README.md)、74HC の 1 段の NAND は [7400SeriesStructures の cmos_hc](https://github.com/radiann-kswg/7400SeriesStructures/blob/main/families/cmos_hc/README.md) にある。
+1 段だけで反転する 4000UB は [cmos_4000ub](../cmos_4000ub/README.md)、74HC の 1 段の NAND は [7400SeriesStructure の cmos_hc](https://github.com/radiann-kswg/7400SeriesStructure/blob/main/families/cmos_hc/README.md) にある。
 
 ## 2 入力 NAND（CD4011B の 1 回路分）
 

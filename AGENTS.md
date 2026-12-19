@@ -1,7 +1,7 @@
 # AGENTS.md — 4000SeriesStructure（全エージェント共通指示）
 
 4000 シリーズ IC（CMOS 4000B / 4000UB）の **電気電子回路構造** を、ロジックファミリ別の物理構造（トランジスタレベル）と、型番横断で使い回せる「構造の型」（ゲートレベル）としてまとめる資料リポジトリ。
-型番の資料は [4000SeriesCollection](https://github.com/radiann-kswg/4000SeriesCollection)（以下 Collection）が持つ。Collection はこのリポジトリをサブモジュールとして持ち、このリポジトリからは Collection を URL で参照する（片方向。`docs/DECISIONS.md` S4・S9）。構成と規則は [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures) にそろえ、単独の読み物としても成立させる。
+型番の資料は [4000SeriesCollection](https://github.com/radiann-kswg/4000SeriesCollection)（以下 Collection）が持つ。Collection はこのリポジトリをサブモジュールとして持ち、このリポジトリからは Collection を URL で参照する（片方向。`docs/DECISIONS.md` S4・S9）。構成と規則は [7400SeriesStructure](https://github.com/radiann-kswg/7400SeriesStructure) にそろえ、単独の読み物としても成立させる。
 
 ## 指示ファイルの構成（SSOT）
 
@@ -46,9 +46,9 @@ docs/DECISIONS.md       設計上の決定事項（変えるときはここを�
 docs/design/images/     概要の図（PNG）。回路の図ではなく、Claude Design で作図して書き出す（D15）。下の「図（KiCAD）のルール」の対象外
 ```
 
-`families/` のディレクトリ名は 7400SeriesStructures と同じ `{技術}_{ファミリ接尾辞}` の形で、`cmos_4000b`（バッファ付き B シリーズ）と `cmos_4000ub`（アンバッファ UB シリーズ）を使う。旧 A シリーズを扱うことになったら `cmos_4000a` を足す。
+`families/` のディレクトリ名は 7400SeriesStructure と同じ `{技術}_{ファミリ接尾辞}` の形で、`cmos_4000b`（バッファ付き B シリーズ）と `cmos_4000ub`（アンバッファ UB シリーズ）を使う。旧 A シリーズを扱うことになったら `cmos_4000a` を足す。
 
-`scripts/` と `lib/` は 7400SeriesStructures から写したもの（2026-12-12。74 系の図の定義は写していない）。生成器や記号を直すときはこのリポジトリの写しを直し、7400SeriesStructures へ戻すかはその都度決める。図を足す手順は `python scripts/gen_sch.py` → `python scripts/export_svg.py` → `python scripts/verify_logic.py`（0 failure まで）。74HC など 74 系ファミリの構造は 7400SeriesStructures が持つので、ここには写さず URL で参照する。
+`scripts/` と `lib/` は 7400SeriesStructure から写したもの（2026-12-12。74 系の図の定義は写していない）。生成器や記号を直すときはこのリポジトリの写しを直し、7400SeriesStructure へ戻すかはその都度決める。図を足す手順は `python scripts/gen_sch.py` → `python scripts/export_svg.py` → `python scripts/verify_logic.py`（0 failure まで）。74HC など 74 系ファミリの構造は 7400SeriesStructure が持つので、ここには写さず URL で参照する。
 
 ## 図（KiCAD）のルール
 
@@ -71,7 +71,7 @@ docs/design/images/     概要の図（PNG）。回路の図ではなく、Claud
 ## 禁止事項
 
 - Collection の `getstarting/`（私物の台帳。git 管理外）を参照・転記しない。入手済みかどうかの情報はここに書かない。
-- Collection・7400SeriesCollection・7400SeriesStructures のファイルを、このリポジトリの作業のついでに書き換えない（変えるときは、そのリポジトリの規則と担当に従う）。
+- Collection・7400SeriesCollection・7400SeriesStructure のファイルを、このリポジトリの作業のついでに書き換えない（変えるときは、そのリポジトリの規則と担当に従う）。
 - 推測でピン配置・真理値表・電気特性を断定しない（それらは Collection の `usage/` が担当）。
 - 生成物 `.kicad_sch` / `svg/` を手で編集しない（生成器を直す）。
 - commit / push はユーザーが指示したときだけ行う。

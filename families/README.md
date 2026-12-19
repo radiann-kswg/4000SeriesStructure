@@ -7,4 +7,4 @@
 
 各ディレクトリは `README.md`（解説と出典）、`*.kicad_sch`（図の正本）、`svg/`（書き出し）で構成する。
 
-74HC・74HCT・74HCU など 74 系ファミリの物理構造は [7400SeriesStructures の families](https://github.com/radiann-kswg/7400SeriesStructures/tree/main/families) にある。
+74HC・74HCT・74HCU など 74 系ファミリの物理構造は [7400SeriesStructure の families](https://github.com/radiann-kswg/7400SeriesStructure/tree/main/families) にある。

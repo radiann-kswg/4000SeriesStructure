@@ -2,7 +2,7 @@
 
 **CMOS 4000 シリーズ（4000B / 4000UB）の汎用ロジック IC が、中でどう組まれているかを読むための資料です。型番から入って、ゲートの組み方（`patterns/`）とトランジスタの組み方（`families/`）の 2 つの深さへたどれます。**
 
-ゲートとトランジスタの回路図は、一次資料を目視して KiCad で描き直し、接続をスクリプトで照合しています。構成と規則は、74 系を扱う [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures) にそろえています。
+ゲートとトランジスタの回路図は、一次資料を目視して KiCad で描き直し、接続をスクリプトで照合しています。構成と規則は、74 系を扱う [7400SeriesStructure](https://github.com/radiann-kswg/7400SeriesStructure) にそろえています。
 
 ![型番から parts/ に入り、ゲートレベルの patterns/ とトランジスタレベルの families/ へ分かれる。トランスミッションゲートは実物の構造、2 経路の選択、ラッチの順に 3 頁で読む](docs/design/images/repo_map.png)
 
@@ -48,7 +48,7 @@
 | `families/` | ファミリ別の物理構造（トランジスタレベル）。`README.md`・`*.kicad_sch`・`svg/` |
 | `patterns/` | 構造の型（ゲートレベル、一般論）。番号は Collection のマスターの分類と共通 |
 | `parts/` | 型番別の補足。型番の書き方は Collection と同じ `4011`・`4511` |
-| `scripts/`・`lib/` | 図の生成と照合（7400SeriesStructures から写したもの） |
+| `scripts/`・`lib/` | 図の生成と照合（7400SeriesStructure から写したもの） |
 | `docs/design/images/` | この README の概要の図（回路の図ではない）。[約束](docs/design/images/README.md) |
 
 </details>
@@ -71,7 +71,7 @@ python scripts/verify_logic.py
 <details>
 <summary>74 系・4000SeriesCollection との関係</summary>
 
-- 74HC4049 のような「4000 由来の 74 系」（`74x40nn`）のファミリ構造（74HC など）は 7400SeriesStructures にあります。ここでは扱いません。
+- 74HC4049 のような「4000 由来の 74 系」（`74x40nn`）のファミリ構造（74HC など）は 7400SeriesStructure にあります。ここでは扱いません。
 - 4000B の実品（CD4xxxB・HEF4xxxB・MC14xxxB・TC4xxxB など）の構造がこのリポジトリの対象です。
 - 4000SeriesCollection はこのリポジトリをサブモジュールとして持ちます。このリポジトリからは Collection を URL で参照します（[`docs/DECISIONS.md`](docs/DECISIONS.md) S4・S9）。
 
