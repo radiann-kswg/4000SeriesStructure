@@ -1,3 +1,5 @@
+<a href="https://github.com/radiann-kswg/LustrousTechnica_Instrument"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/brand/LustrousTechnica-Instrument-light.svg"><img src="docs/brand/LustrousTechnica-Instrument.svg" alt="LustrousTechnica Instrument" width="64" align="right"></picture></a>
+
 # 4000SeriesStructure — 4000 シリーズ IC の回路構造
 
 **CMOS 4000 シリーズ（4000B / 4000UB）の汎用ロジック IC が、中でどう組まれているかを読むための資料です。型番から入って、ゲートの組み方（`patterns/`）とトランジスタの組み方（`families/`）の 2 つの深さへたどれます。**
@@ -82,3 +84,5 @@ python scripts/verify_logic.py
 - 本体: [MIT License](LICENSE)
 - `SOUL.md`（会話用のキャラクター設定）: CC BY-NC 4.0。条件は [`ROLEPLAY-LICENSE.md`](ROLEPLAY-LICENSE.md)
 - 概要の図の書体（マルミーニャ・でんきチップ）: SIL OFL 1.1。画像に描いただけで、フォントのファイルは含みません
+
+ラストラステクニカ・インストゥルメントのロゴ（[`docs/brand/`](docs/brand/README.md)）はこのリポジトリの MIT License の対象に含まず、[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.ja) で提供します。
