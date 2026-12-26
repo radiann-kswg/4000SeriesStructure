@@ -64,7 +64,8 @@ def _rails_dd(s, x_end):
     vdd = s.sym("power:VDD", "#PWR01", "VDD", 25.4, VDD)
     vss = s.sym("power:VSS", "#PWR02", "VSS", 25.4, VSS)
     s.wire(vdd["1"], (x_end, VDD)); s.wire(vss["1"], (x_end, VSS))
-    s.label("VDD", 25.4, VDD); s.label("VSS", 25.4, VSS)
+    # The power symbols already name both nets. Use captions as in transmission_gate.
+    s.text("VDD", 17.78, VDD); s.text("VSS", 17.78, VSS)
 
 
 def _stub(s, pin, name, right=False):
