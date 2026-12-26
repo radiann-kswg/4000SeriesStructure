@@ -1,0 +1,25 @@
+{
+  "virtualCatalog": null,
+  "families": {
+    "cmos_4000b": {
+      "gates": {
+        "NAND": { "inputs": 2, "example": "CD4011B", "figure": "families/cmos_4000b/nand_gate.kicad_sch" },
+        "NOR": { "inputs": 2, "example": "CD4001B", "figure": "families/cmos_4000b/nor_gate.kicad_sch" }
+      },
+      "switches": {
+        "TG": { "example": "CD4066B", "figure": "families/cmos_4000b/transmission_gate.kicad_sch" }
+      },
+      "inputProtection": "families/cmos_4000b/input_protection.kicad_sch"
+    },
+    "cmos_4000ub": {
+      "gates": {
+        "NOT": { "inputs": 1, "example": "CD4069UB", "figure": "families/cmos_4000ub/inverter.kicad_sch" }
+      },
+      "inputProtection": "families/cmos_4000ub/inverter.kicad_sch"
+    }
+  },
+  "patterns": {
+    "tg_latch": { "components": { "TG": 1, "TG_N": 1, "NOT": 2 }, "figure": "patterns/05_flipflops_latches/tg_latch.kicad_sch" },
+    "tg_mux": { "components": { "TG_N": 1, "TG": 1 }, "figure": "patterns/07_data_selectors_mux_demux/tg_mux.kicad_sch" }
+  }
+}
